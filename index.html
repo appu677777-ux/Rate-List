@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Debt Tracker Lock</title>
+
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"/>
+
+    <style>
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            font-family:'Poppins', sans-serif;
+        }
+
+        body{
+            background:#0f172a;
+            min-height:100vh;
+            display:flex;
+            justify-content:center;
+            align-items:center;
+            padding:20px;
+            overflow:hidden;
+        }
+
+        .bg-circle{
+            position:absolute;
+            width:250px;
+            height:250px;
+            border-radius:50%;
+            background:rgba(34,197,94,0.15);
+            filter:blur(40px);
+        }
+
+        .circle1{
+            top:-80px;
+            left:-80px;
+        }
+
+        .circle2{
+            bottom:-80px;
+            right:-80px;
+        }
+
+        .lock-container{
+            width:100%;
+            max-width:380px;
+            background:#111827;
+            border:1px solid rgba(255,255,255,0.08);
+            border-radius:28px;
+            padding:35px 25px;
+            text-align:center;
+            box-shadow:0 10px 40px rgba(0,0,0,0.4);
+            position:relative;
+            z-index:2;
+        }
+
+        .logo{
+            width:85px;
+            height:85px;
+            background:linear-gradient(135deg,#22c55e,#16a34a);
+            margin:auto;
+            border-radius:24px;
+            display:flex;
+            justify-content:center;
+            align-items:center;
+            font-size:35px;
+            color:white;
+            box-shadow:0 10px 30px rgba(34,197,94,0.35);
+        }
+
+        h1{
+            color:white;
+            margin-top:20px;
+            font-size:28px;
+            font-weight:600;
+        }
+
+        .sub{
+            color:#94a3b8;
+            margin-top:8px;
+            font-size:14px;
+        }
+
+        .password-box{
+            margin-top:35px;
+            position:relative;
+        }
+
+        .password-box input{
+            width:100%;
+            height:58px;
+            border:none;
+            outline:none;
+            border-radius:18px;
+            background:#1e293b;
+            color:white;
+            font-size:18px;
+            text-align:center;
+            letter-spacing:5px;
+            padding:0 50px 0 20px;
+        }
+
+        .password-box i{
+            position:absolute;
+            right:18px;
+            top:50%;
+            transform:translateY(-50%);
+            color:#94a3b8;
+            cursor:pointer;
+        }
+
+        .unlock-btn{
+            width:100%;
+            height:56px;
+            border:none;
+            border-radius:18px;
+            margin-top:25px;
+            background:linear-gradient(135deg,#22c55e,#16a34a);
+            color:white;
+            font-size:17px;
+            font-weight:600;
+            cursor:pointer;
+            transition:0.3s;
+            box-shadow:0 10px 25px rgba(34,197,94,0.3);
+        }
+
+        .unlock-btn:hover{
+            transform:translateY(-2px);
+        }
+
+        .error{
+            color:#ef4444;
+            margin-top:15px;
+            font-size:14px;
+            display:none;
+        }
+
+        .footer-text{
+            margin-top:30px;
+            color:#64748b;
+            font-size:13px;
+        }
+
+        @media(max-width:480px){
+
+            .lock-container{
+                padding:30px 20px;
+                border-radius:24px;
+            }
+
+            h1{
+                font-size:24px;
+            }
+
+        }
+    </style>
+</head>
+<body>
+
+    <div class="bg-circle circle1"></div>
+    <div class="bg-circle circle2"></div>
+
+    <div class="lock-container">
+
+        <div class="logo">
+            <i class="fa-solid fa-wallet"></i>
+        </div>
+
+        <h1>Debt Tracker</h1>
+
+        <p class="sub">
+            Secure your financial records
+        </p>
+
+        <div class="password-box">
+            <input type="password" id="password" placeholder="Enter Password">
+            <i class="fa-solid fa-eye" id="togglePassword"></i>
+        </div>
+
+        <button class="unlock-btn" onclick="unlockApp()">
+            Unlock
+        </button>
+
+        <div class="error" id="error">
+            Incorrect Password
+        </div>
+
+        <div class="footer-text">
+            Secure Local Storage Access
+        </div>
+
+    </div>
+
+    <script>
+
+        // Default Password
+        const APP_PASSWORD = "1234";
+
+        // Unlock Function
+        function unlockApp(){
+
+            const password = document.getElementById("password").value;
+            const error = document.getElementById("error");
+
+            if(password === APP_PASSWORD){
+
+                sessionStorage.setItem("appUnlocked","true");
+
+                window.location.href = "home.html";
+
+            }else{
+
+                error.style.display = "block";
+
+                navigator.vibrate?.(200);
+
+            }
+
+        }
+
+        // Enter Key Support
+        document.getElementById("password")
+        .addEventListener("keypress", function(e){
+
+            if(e.key === "Enter"){
+                unlockApp();
+            }
+
+        });
+
+        // Show / Hide Password
+        const togglePassword = document.getElementById("togglePassword");
+        const passwordInput = document.getElementById("password");
+
+        togglePassword.addEventListener("click", ()=>{
+
+            if(passwordInput.type === "password"){
+
+                passwordInput.type = "text";
+                togglePassword.classList.remove("fa-eye");
+                togglePassword.classList.add("fa-eye-slash");
+
+            }else{
+
+                passwordInput.type = "password";
+                togglePassword.classList.remove("fa-eye-slash");
+                togglePassword.classList.add("fa-eye");
+
+            }
+
+        });
+
+    </script>
+
+</body>
+</html>

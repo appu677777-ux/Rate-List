@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Settings</title>
+
+        <!-- Google Font -->
+        <link
+            href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap"
+            rel="stylesheet">
+
+        <!-- Font Awesome -->
+        <link rel="stylesheet"
+            href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+
+        <style>
+
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            font-family:'Poppins',sans-serif;
+        }
+
+        body{
+            background:#0f172a;
+            color:white;
+            min-height:100vh;
+            padding-bottom:90px;
+        }
+
+        /* APPBAR */
+
+        .appbar{
+            position:sticky;
+            top:0;
+            width:100%;
+            height:70px;
+            background:#111827;
+            display:flex;
+            align-items:center;
+            justify-content:center;
+            gap:12px;
+            border-bottom:1px solid rgba(255,255,255,0.08);
+            z-index:100;
+        }
+
+        .logo{
+            width:42px;
+            height:42px;
+            background:linear-gradient(135deg,#22c55e,#16a34a);
+            border-radius:12px;
+            display:flex;
+            justify-content:center;
+            align-items:center;
+            font-size:18px;
+        }
+
+        .app-title{
+            font-size:20px;
+            font-weight:600;
+        }
+
+        /* SETTINGS */
+
+        .settings-container{
+            padding:20px;
+        }
+
+        .section-title{
+            color:#94a3b8;
+            font-size:14px;
+            margin-bottom:14px;
+            margin-top:10px;
+        }
+
+        .setting-card{
+            background:#111827;
+            border-radius:20px;
+            padding:18px;
+            margin-bottom:16px;
+            border:1px solid rgba(255,255,255,0.06);
+        }
+
+        .setting-btn{
+            width:100%;
+            height:58px;
+            border:none;
+            border-radius:16px;
+            display:flex;
+            align-items:center;
+            justify-content:space-between;
+            padding:0 18px;
+            background:#1e293b;
+            color:white;
+            font-size:15px;
+            font-weight:500;
+            cursor:pointer;
+            margin-bottom:14px;
+            transition:0.3s;
+        }
+
+        .setting-btn:last-child{
+            margin-bottom:0;
+        }
+
+        .setting-btn:hover{
+            transform:translateY(-2px);
+        }
+
+        .setting-left{
+            display:flex;
+            align-items:center;
+            gap:14px;
+        }
+
+        .setting-icon{
+            width:42px;
+            height:42px;
+            border-radius:14px;
+            display:flex;
+            justify-content:center;
+            align-items:center;
+            font-size:18px;
+        }
+
+        .danger{
+            background:rgba(239,68,68,0.18);
+            color:#ef4444;
+        }
+
+        .primary{
+            background:rgba(34,197,94,0.18);
+            color:#22c55e;
+        }
+
+        .secondary{
+            background:rgba(59,130,246,0.18);
+            color:#3b82f6;
+        }
+
+        .about-card{
+            background:#111827;
+            border-radius:20px;
+            padding:25px;
+            text-align:center;
+            border:1px solid rgba(255,255,255,0.06);
+            margin-top:20px;
+        }
+
+        .about-logo{
+            width:70px;
+            height:70px;
+            background:linear-gradient(135deg,#22c55e,#16a34a);
+            border-radius:20px;
+            display:flex;
+            justify-content:center;
+            align-items:center;
+            font-size:28px;
+            margin:auto;
+            margin-bottom:16px;
+        }
+
+        .version{
+            color:#94a3b8;
+            margin-top:8px;
+            font-size:14px;
+        }
+
+        /* BOTTOM NAV */
+
+        .bottom-nav{
+            position:fixed;
+            bottom:0;
+            width:100%;
+            height:75px;
+            background:#111827;
+            border-top:1px solid rgba(255,255,255,0.08);
+            display:flex;
+            justify-content:space-around;
+            align-items:center;
+        }
+
+        .nav-item{
+            text-decoration:none;
+            color:#94a3b8;
+            display:flex;
+            flex-direction:column;
+            align-items:center;
+            gap:5px;
+            font-size:13px;
+        }
+
+        .nav-item.active{
+            color:#22c55e;
+        }
+
+        .nav-item i{
+            font-size:20px;
+        }
+
+    </style>
+    </head>
+    <body>
+
+        <!-- APPBAR -->
+
+        <div class="appbar">
+
+            <div class="logo">
+                <i class="fa-solid fa-wallet"></i>
+            </div>
+
+            <div class="app-title">
+                Settings
+            </div>
+
+        </div>
+
+        <!-- SETTINGS -->
+
+        <div class="settings-container">
+
+            <div class="section-title">
+                Data Management
+            </div>
+
+            <div class="setting-card">
+
+                <!-- EXPORT -->
+
+                <button class="setting-btn" onclick="exportData()">
+
+                    <div class="setting-left">
+
+                        <div class="setting-icon primary">
+                            <i class="fa-solid fa-file-export"></i>
+                        </div>
+
+                        <span>Export Data</span>
+
+                    </div>
+
+                    <i class="fa-solid fa-angle-right"></i>
+
+                </button>
+
+                <!-- CLEAR COMPLETED -->
+
+                <button class="setting-btn" onclick="clearCompleted()">
+
+                    <div class="setting-left">
+
+                        <div class="setting-icon secondary">
+                            <i class="fa-solid fa-broom"></i>
+                        </div>
+
+                        <span>Clear Completed Entries</span>
+
+                    </div>
+
+                    <i class="fa-solid fa-angle-right"></i>
+
+                </button>
+
+                <!-- CLEAR ALL -->
+
+                <button class="setting-btn" onclick="clearAllData()">
+
+                    <div class="setting-left">
+
+                        <div class="setting-icon danger">
+                            <i class="fa-solid fa-trash"></i>
+                        </div>
+
+                        <span>Clear All Data</span>
+
+                    </div>
+
+                    <i class="fa-solid fa-angle-right"></i>
+
+                </button>
+
+                <!-- LOGOUT -->
+
+                <button class="setting-btn" onclick="logoutApp()">
+
+                    <div class="setting-left">
+
+                        <div class="setting-icon danger">
+                            <i class="fa-solid fa-lock"></i>
+                        </div>
+
+                        <span>Lock App</span>
+
+                    </div>
+
+                    <i class="fa-solid fa-angle-right"></i>
+
+                </button>
+
+            </div>
+
+            <!-- ABOUT -->
+
+            <div class="about-card">
+
+                <div class="about-logo">
+                    <i class="fa-solid fa-wallet"></i>
+                </div>
+
+                <h2>Debt Tracker</h2>
+
+                <div class="version">
+                    Version 1.0
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- BOTTOM NAV -->
+
+        <div class="bottom-nav">
+
+            <a href="home.html" class="nav-item">
+                <i class="fa-solid fa-house"></i>
+                <span>Home</span>
+            </a>
+
+            <a href="complete.html" class="nav-item">
+                <i class="fa-solid fa-circle-check"></i>
+                <span>Done</span>
+            </a>
+
+            <a href="settings.html" class="nav-item active">
+                <i class="fa-solid fa-gear"></i>
+                <span>Settings</span>
+            </a>
+
+        </div>
+
+        <script>
+
+        // LOCK CHECK
+
+        if(sessionStorage.getItem("appUnlocked") !== "true"){
+    window.location.href = "index.html";
+}
+
+        // EXPORT DATA
+
+        function exportData(){
+
+            const data = localStorage.getItem("entries") || "[]";
+
+            const blob = new Blob([data], {
+                type:"application/json"
+            });
+
+            const a = document.createElement("a");
+
+            a.href = URL.createObjectURL(blob);
+
+            a.download = "debt-tracker-data.json";
+
+            a.click();
+
+        }
+
+        // CLEAR COMPLETED
+
+        function clearCompleted(){
+
+            const confirmClear = confirm(
+                "Clear completed entries?"
+            );
+
+            if(!confirmClear) return;
+
+            let entries = JSON.parse(
+                localStorage.getItem("entries")
+            ) || [];
+
+            entries = entries.filter(item =>
+                item.completed !== true
+            );
+
+            localStorage.setItem(
+                "entries",
+                JSON.stringify(entries)
+            );
+
+            alert("Completed entries cleared");
+
+        }
+
+        // CLEAR ALL DATA
+
+        function clearAllData(){
+
+            const confirmDelete = confirm(
+                "Delete all entries permanently?"
+            );
+
+            if(!confirmDelete) return;
+
+            localStorage.removeItem("entries");
+
+            alert("All data cleared");
+
+        }
+
+        // LOCK APP
+
+        function logoutApp(){
+
+            sessionStorage.removeItem("appUnlocked");
+
+            window.location.href = "index.html";
+
+        }
+
+    </script>
+
+    </body>
+</html>

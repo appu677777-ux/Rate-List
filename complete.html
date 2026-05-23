@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Completed Entries</title>
+
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"/>
+
+    <style>
+
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            font-family:'Poppins',sans-serif;
+        }
+
+        body{
+            background:#0f172a;
+            color:white;
+            min-height:100vh;
+            padding-bottom:90px;
+        }
+
+        /* APPBAR */
+
+        .appbar{
+            position:sticky;
+            top:0;
+            width:100%;
+            height:70px;
+            background:#111827;
+            display:flex;
+            align-items:center;
+            justify-content:center;
+            gap:12px;
+            border-bottom:1px solid rgba(255,255,255,0.08);
+            z-index:100;
+        }
+
+        .logo{
+            width:42px;
+            height:42px;
+            background:linear-gradient(135deg,#22c55e,#16a34a);
+            border-radius:12px;
+            display:flex;
+            justify-content:center;
+            align-items:center;
+            font-size:18px;
+        }
+
+        .app-title{
+            font-size:20px;
+            font-weight:600;
+        }
+
+        /* TOGGLE */
+
+        .toggle-container{
+            margin:20px;
+            background:#111827;
+            padding:5px;
+            border-radius:16px;
+            display:flex;
+        }
+
+        .toggle-btn{
+            flex:1;
+            height:50px;
+            border:none;
+            background:transparent;
+            color:#94a3b8;
+            border-radius:12px;
+            font-size:15px;
+            font-weight:600;
+            cursor:pointer;
+            transition:0.3s;
+        }
+
+        .toggle-btn.active{
+            background:#22c55e;
+            color:white;
+        }
+
+        /* LIST */
+
+        .entry-list{
+            padding:0 20px;
+        }
+
+        .entry-card{
+            background:#111827;
+            border-radius:20px;
+            padding:18px;
+            margin-bottom:15px;
+            border:1px solid rgba(255,255,255,0.06);
+            animation:fadeIn 0.3s ease;
+        }
+
+        @keyframes fadeIn{
+            from{
+                opacity:0;
+                transform:translateY(10px);
+            }
+            to{
+                opacity:1;
+                transform:translateY(0);
+            }
+        }
+
+        .entry-top{
+            display:flex;
+            justify-content:space-between;
+            align-items:center;
+        }
+
+        .entry-type{
+            width:48px;
+            height:48px;
+            border-radius:14px;
+            display:flex;
+            justify-content:center;
+            align-items:center;
+            font-size:20px;
+        }
+
+        .debt{
+            background:rgba(239,68,68,0.18);
+            color:#ef4444;
+        }
+
+        .credit{
+            background:rgba(34,197,94,0.18);
+            color:#22c55e;
+        }
+
+        .amount{
+            font-size:24px;
+            font-weight:600;
+        }
+
+        .note{
+            margin-top:14px;
+            color:#e2e8f0;
+            font-size:15px;
+        }
+
+        .date{
+            margin-top:8px;
+            color:#94a3b8;
+            font-size:13px;
+        }
+
+        .done-badge{
+            width:100%;
+            height:46px;
+            border:none;
+            border-radius:14px;
+            background:#1e293b;
+            color:#22c55e;
+            font-size:15px;
+            font-weight:600;
+            margin-top:18px;
+            display:flex;
+            justify-content:center;
+            align-items:center;
+            gap:10px;
+        }
+
+        /* EMPTY */
+
+        .empty{
+            text-align:center;
+            margin-top:100px;
+            color:#94a3b8;
+        }
+
+        .empty i{
+            font-size:60px;
+            margin-bottom:18px;
+        }
+
+        /* BOTTOM NAV */
+
+        .bottom-nav{
+            position:fixed;
+            bottom:0;
+            width:100%;
+            height:75px;
+            background:#111827;
+            border-top:1px solid rgba(255,255,255,0.08);
+            display:flex;
+            justify-content:space-around;
+            align-items:center;
+        }
+
+        .nav-item{
+            text-decoration:none;
+            color:#94a3b8;
+            display:flex;
+            flex-direction:column;
+            align-items:center;
+            gap:5px;
+            font-size:13px;
+        }
+
+        .nav-item.active{
+            color:#22c55e;
+        }
+
+        .nav-item i{
+            font-size:20px;
+        }
+
+    </style>
+</head>
+<body>
+
+    <!-- APPBAR -->
+
+    <div class="appbar">
+
+        <div class="logo">
+            <i class="fa-solid fa-wallet"></i>
+        </div>
+
+        <div class="app-title">
+            Completed Entries
+        </div>
+
+    </div>
+
+    <!-- TOGGLE -->
+
+    <div class="toggle-container">
+
+        <button class="toggle-btn active" id="debtBtn">
+            Debt
+        </button>
+
+        <button class="toggle-btn" id="creditBtn">
+            Credit
+        </button>
+
+    </div>
+
+    <!-- LIST -->
+
+    <div class="entry-list" id="entryList"></div>
+
+    <!-- BOTTOM NAV -->
+
+    <div class="bottom-nav">
+
+        <a href="home.html" class="nav-item">
+            <i class="fa-solid fa-house"></i>
+            <span>Home</span>
+        </a>
+
+        <a href="complete.html" class="nav-item active">
+            <i class="fa-solid fa-circle-check"></i>
+            <span>Done</span>
+        </a>
+
+        <a href="settings.html" class="nav-item">
+            <i class="fa-solid fa-gear"></i>
+            <span>Settings</span>
+        </a>
+
+    </div>
+
+    <script>
+
+        // LOCK CHECK
+
+        if(sessionStorage.getItem("appUnlocked") !== "true"){
+              window.location.href = "index.html";
+        } 
+
+        let currentType = "debt";
+
+        // GET DATA
+
+        function getEntries(){
+            return JSON.parse(localStorage.getItem("entries")) || [];
+        }
+
+        // RENDER COMPLETED
+
+        function renderEntries(){
+
+            const list = document.getElementById("entryList");
+
+            const entries = getEntries();
+
+            const filtered = entries.filter(item =>
+                item.type === currentType &&
+                item.completed === true
+            );
+
+            list.innerHTML = "";
+
+            if(filtered.length === 0){
+
+                list.innerHTML = `
+                    <div class="empty">
+                        <i class="fa-solid fa-circle-check"></i>
+                        <p>No completed ${currentType} entries</p>
+                    </div>
+                `;
+
+                return;
+            }
+
+            filtered.reverse().forEach(item => {
+
+                list.innerHTML += `
+
+                    <div class="entry-card">
+
+                        <div class="entry-top">
+
+                            <div class="entry-type ${item.type}">
+                                ${
+                                    item.type === "debt"
+                                    ?
+                                    '<i class="fa-solid fa-arrow-up"></i>'
+                                    :
+                                    '<i class="fa-solid fa-arrow-down"></i>'
+                                }
+                            </div>
+
+                            <div class="amount">
+                                ₹${item.amount}
+                            </div>
+
+                        </div>
+
+                        <div class="note">
+                            ${item.note}
+                        </div>
+
+                        <div class="date">
+                            ${item.date}
+                        </div>
+
+                        <div class="done-badge">
+                            <i class="fa-solid fa-circle-check"></i>
+                            Completed
+                        </div>
+
+                    </div>
+
+                `;
+
+            });
+
+        }
+
+        // TOGGLE
+
+        const debtBtn = document.getElementById("debtBtn");
+        const creditBtn = document.getElementById("creditBtn");
+
+        debtBtn.onclick = () => {
+
+            currentType = "debt";
+
+            debtBtn.classList.add("active");
+            creditBtn.classList.remove("active");
+
+            renderEntries();
+
+        }
+
+        creditBtn.onclick = () => {
+
+            currentType = "credit";
+
+            creditBtn.classList.add("active");
+            debtBtn.classList.remove("active");
+
+            renderEntries();
+
+        }
+
+        // INITIAL LOAD
+
+        renderEntries();
+
+    </script>
+
+</body>
+</html>
